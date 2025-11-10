@@ -1,0 +1,37 @@
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+
+public class Sample2_20 {
+    public static void main(String[] args) throws IOException {
+
+        BufferedReader br =
+                new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.println("請輸入5個人的分數");
+        int test[] = new int[5];
+
+        // 依序讀入數字 (Read Input)
+        for (int i = 0; i < test.length; i++) {
+            String str = br.readLine();
+            test[i] = Integer.parseInt(str);
+        }
+
+        // 氣泡排序 (Bubble Sort)
+        for (int s = 0; s < test.length - 1; s++) {
+            for (int t = s + 1; t < test.length; t++) {
+                // 如果前一個元素 (s) 大於後一個元素 (t)，則交換
+                if (test[t] > test[s]) {
+                    int tmp = test[t];
+                    test[t] = test[s];
+                    test[s] = tmp; // 降序排列 (從大到小)
+                }
+            }
+        }
+
+        // 輸出排序後的陣列
+        for (int i = 0; i < test.length; i++) {
+            System.out.println("第" + (i + 1) + "名的分數是" + test[i]);
+        }
+    }
+}
